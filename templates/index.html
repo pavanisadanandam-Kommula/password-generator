@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Enterprise Random Password Generator</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="/static/css/style.css" />
+</head>
+<body>
+    <main class="container">
+            <section class="hero fade-in">
+                <h1>Enterprise Random Password Generator</h1>
+                <p>Architecting Secure Credential Systems</p>
+            </section>
+            <section class="workflow fade-in">
+            <h2>Workflow</h2>
+            <div class="flow-diagram">
+                <div class="step">Input</div>
+                <div class="arrow">&#8594;</div>
+                <div class="step">Process</div>
+                <div class="arrow">&#8594;</div>
+                <div class="step">Output</div>
+            </div>
+        </section>
+            <section class="generator-card card fade-in">
+            <h1>Enterprise Password Generator</h1>
+            <form id="generatorForm" class="generator-form">
+                <label for="length">Password Length (8‑64):</label>
+                <input type="number" id="length" name="length" min="8" max="64" value="12" required />
+                <label for="baseText">Base Text / Word (optional):</label>
+                <input type="text" id="baseText" name="baseText" placeholder="Enter word to embed" />
+                <fieldset>
+                    <legend>Character Types</legend>
+                    <label><input type="checkbox" id="upper" checked /> Uppercase (A‑Z)</label>
+                    <label><input type="checkbox" id="lower" checked /> Lowercase (a‑z)</label>
+                    <label><input type="checkbox" id="numbers" checked /> Numbers (0‑9)</label>
+                    <label><input type="checkbox" id="symbols" checked /> Symbols (!@#$%^&*)</label>
+                </fieldset>
+                <button type="submit" class="btn-primary">Generate Password</button>
+            </form>
+            <div id="result" class="result hidden glass">
+                <p class="password-display" id="generatedPassword"></p>
+                <button id="copyBtn" class="btn-secondary">Copy to Clipboard</button>
+                <div class="strength-section">
+                    <label>Strength:</label>
+                    <progress id="strengthBar" max="100" value="0"></progress>
+                    <span id="strengthLabel" class="strength-label"></span>
+                </div>
+                <table class="stats-table">
+                    <tbody>
+                        <tr><td>Characters</td><td id="charCount">-</td></tr>
+                        <tr><td>Numbers</td><td id="numCount">-</td></tr>
+                        <tr><td>Symbols</td><td id="symCount">-</td></tr>
+                        <tr><td>Score</td><td id="score">-</td></tr>
+                    </tbody>
+                </table>
+            </div>
+            <div id="toast" class="toast hidden">Password copied successfully!</div>
+        </section>
+        <section class="tips-card glass fade-in">
+            <h2>Security Tips</h2>
+            <ul>
+                <li>Use unique passwords for each service.</li>
+                <li>Avoid personal information in passwords.</li>
+                <li>Enable multi‑factor authentication wherever possible.</li>
+                <li>Update passwords regularly, especially after a breach.</li>
+            </ul>
+        </section>
+    </main>
+    <footer>
+        © 2026 Enterprise Security Solutions
+    </footer>
+    <script src="/static/js/main.js"></script>
+</body>
+</html>
